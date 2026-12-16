@@ -1,18 +1,12 @@
-import { test, expect } from "@playwright/test";
-import { CartPage } from "../pages/CartPage";
-import { MenuPage } from "../pages/MenuPage";
+import {test, expect } from "../fixtures/fixtures";
 
 test.describe("Carrinho", () => {
-  let cartPage: CartPage;
-  let menuPage: MenuPage;
 
-  test.beforeEach(async ({ page }) => {
-    cartPage = new CartPage(page);
-    menuPage = new MenuPage(page);
+  test.beforeEach(async ({ menuPage, cartPage  }) => {
     await menuPage.goto();
   });
 
-  test("deve adicionar um prato ao carrinho", async () => {
+  test("deve adicionar um prato ao carrinho", async ({menuPage, cartPage}) => {
     await menuPage.addProductToCart(1);
 
     await expect(menuPage.cartCount).toHaveText("1");
@@ -24,7 +18,7 @@ test.describe("Carrinho", () => {
     await expect(cartPage.summarySubtotal).toHaveText("R$ 32,90");
   });
 
-  test("deve exibir erro ao aplicar cupom inválido", async () => {
+  test("deve exibir erro ao aplicar cupom inválido", async ({menuPage, cartPage}) => {
     await menuPage.addProductToCart(1);
     await expect(menuPage.cartCount).toHaveText("1");
     await menuPage.goToCart();
@@ -33,7 +27,7 @@ test.describe("Carrinho", () => {
     await expect(cartPage.couponMessage).toContainText("Cupom inválido");
   });
 
-  test("deve bloquear o checkout quando o pedido está abaixo do mínimo", async () => {
+  test("deve bloquear o checkout quando o pedido está abaixo do mínimo", async ({menuPage, cartPage}) => {
     await menuPage.addProductToCart(14);
     await menuPage.goToCart();
 
@@ -42,7 +36,7 @@ test.describe("Carrinho", () => {
     await expect(cartPage.checkoutButton).toBeDisabled();
   });
 
-  test("deve exibir mensagem ao aplicar cupom válido", async () => {
+  test("deve exibir mensagem ao aplicar cupom válido", async ({menuPage, cartPage}) => {
     await menuPage.addProductToCart(1);
     await expect(menuPage.cartCount).toHaveText("1");
     await menuPage.goToCart();
@@ -53,7 +47,7 @@ test.describe("Carrinho", () => {
     await expect(cartPage.summaryTotal).toContainText("R$ 37,51");
   });
 
-  test("deve remover o cupom", async () => {
+  test("deve remover o cupom", async ({menuPage, cartPage}) => {
     await menuPage.addProductToCart(1);
     await expect(menuPage.cartCount).toHaveText("1");
     await menuPage.goToCart();

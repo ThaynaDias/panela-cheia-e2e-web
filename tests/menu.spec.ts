@@ -1,20 +1,17 @@
-import { test, expect } from "@playwright/test";
-import { MenuPage } from "../pages/MenuPage";
+import {test, expect } from "../fixtures/fixtures";
 
 test.describe("Menu", () => {
-  let menuPage: MenuPage;
 
-  test.beforeEach(async ({ page }) => {
-    menuPage = new MenuPage(page);
+  test.beforeEach(async ({ menuPage }) => {
     await menuPage.goto();
   });
 
-  test("deve exibir o cardapio ao abrir o site", async ({ page }) => {
+  test("deve exibir o cardapio ao abrir o site", async ({ menuPage }) => {
     await expect(menuPage.productList).toBeVisible();
     await expect(menuPage.productCard(1)).toContainText( "Baião de dois");
   });
 
-  test("deve exibir buscar produto no cardapio", async ({ page }) => {
+  test("deve exibir buscar produto no cardapio", async ({ menuPage }) => {
     // ações: sem expect
     await menuPage.searchInput.fill("Tapioca");
     await menuPage.searchButton.click();
