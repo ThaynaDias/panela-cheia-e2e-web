@@ -27,7 +27,7 @@ test.describe('Login', () => {
     await loginPage.login('bloqueado@panelacheia.com', 'Senha@123');
 
     await expect(loginPage.loginError).toHaveText('Usuário bloqueado. Fale com o suporte.');
-    await expect(loginPage.userGreetingWithText('Olá, Cliente'));
+    await expect(loginPage.userGreetingWithText('Olá, Cliente')).toBeHidden();
   });
 
   test('deve exibir erros ao enviar campos vazios', async () => {
