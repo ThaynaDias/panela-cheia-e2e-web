@@ -64,6 +64,7 @@ test.describe("Carrinho", () => {
       "Cupom PANELA10 aplicado: 10% de desconto nos itens.",
     );
     await expect(cartPage.summaryDiscount).toContainText("R$ 3,29");
+    await expect(cartPage.summaryTotal).toContainText("R$ 37,51");
   });
   test("deve remover o cupom", async () => {
     await menuPage.addToCartButton(1).click();
