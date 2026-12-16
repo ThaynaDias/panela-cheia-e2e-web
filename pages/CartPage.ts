@@ -36,10 +36,4 @@ export class CartPage {
     await this.couponInput.fill(code);
     await this.applyCouponButton.click();
   }
-
-  async messageCart(name: string) {
-    await this.page.getByTestId("coupon-message").waitFor({ state: "visible" });
-    return this.page.getByTestId("coupon-message").filter({ hasText: name });
-  }
-
 }

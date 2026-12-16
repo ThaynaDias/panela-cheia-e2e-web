@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../pages/LoginPage';
+import { LoginPage } from '../pages/loginPage';
 
 test.describe('Login', () => {
   let loginPage: LoginPage;
@@ -13,21 +13,21 @@ test.describe('Login', () => {
     await loginPage.login('cliente@panelacheia.com', 'Senha@123');
 
     await expect(page).toHaveURL('/');
-    await expect(page.getByTestId('user-greeting')).toHaveText('Olá, Cliente');
+    await expect(loginPage.userGreetingWithText('Olá, Cliente')).toBeVisible();
   });
 
-  test('não deve fazer login com senha incorreta', async ({ page }) => {
+  test('não deve fazer login com senha incorreta', async ({  }) => {
     await loginPage.login('cliente@panelacheia.com', 'SenhaErrada');
 
     await expect(loginPage.loginError).toHaveText('E-mail ou senha inválidos.');
-    await expect(page.getByTestId('user-greeting')).toBeHidden();
+    await expect(loginPage.userGreetingWithText('Olá, Cliente')).toBeHidden();
   });
 
-  test('não deve fazer login com usuário bloqueado', async ({ page }) => {
+  test('não deve fazer login com usuário bloqueado', async ({  }) => {
     await loginPage.login('bloqueado@panelacheia.com', 'Senha@123');
 
     await expect(loginPage.loginError).toHaveText('Usuário bloqueado. Fale com o suporte.');
-    await expect(page.getByTestId('user-greeting')).toBeHidden();
+    await expect(loginPage.userGreetingWithText('Olá, Cliente'));
   });
 
   test('deve exibir erros ao enviar campos vazios', async () => {

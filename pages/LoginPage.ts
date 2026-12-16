@@ -29,4 +29,8 @@ export class LoginPage {
         await this.passwordInput.fill(password);
         await this.loginButton.click();
     }
+
+   userGreetingWithText(text: string) {
+        return this.userGreeting.filter({ hasText: text });
+    }
 }
