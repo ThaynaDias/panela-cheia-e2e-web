@@ -32,4 +32,16 @@ export class MenuPage {
     addToCartButton(id: number) {
         return this.page.getByTestId(`add-to-cart-${id}`);
     }
+
+    async goToCart() {
+        await this.navCartButton.click();
+    }
+
+    async addProductToCart(id: number) {
+        await this.addToCartButton(id).click();
+    }   
+
+    toastWithText(text: string) {
+    return this.toastMessage.filter({ hasText: text });
+  }
 }
