@@ -9,6 +9,7 @@ export class CartPage {
     readonly checkoutButton: Locator;
     readonly removeCouponButton: Locator;
     readonly summaryDiscount: Locator;
+    readonly summaryTotal: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -20,6 +21,7 @@ export class CartPage {
         this.checkoutButton = page.getByTestId('checkout-button');
         this.removeCouponButton = page.getByTestId('remove-coupon');
         this.summaryDiscount = page.getByTestId('summary-discount');
+        this.summaryTotal = page.getByTestId('summary-total');
     }
 
     async goto() {

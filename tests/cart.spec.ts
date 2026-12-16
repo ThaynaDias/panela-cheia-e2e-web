@@ -48,7 +48,7 @@ test.describe("Carrinho", () => {
     await expect(cartPage.minOrderWarning).toContainText("Faltam R$ 16,00");
     await expect(cartPage.checkoutButton).toBeDisabled();
   });
-  test.only("deve exibir mensagem ao aplicar cupom válido", async () => {
+  test("deve exibir mensagem ao aplicar cupom válido", async () => {
     await menuPage.addToCartButton(1).click();
 
     await expect(menuPage.cartCount).toHaveText("1");
@@ -82,6 +82,6 @@ test.describe("Carrinho", () => {
     );
     await cartPage.removeCouponButton.click();
     await expect(cartPage.couponInput).toBeVisible();
-    await expect(cartPage.summarySubtotal).toContainText("R$ 32,90");
+    await expect(cartPage.summaryTotal).toContainText("R$ 40,80");
   });
 });
