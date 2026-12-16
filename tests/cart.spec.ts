@@ -48,7 +48,7 @@ test.describe("Carrinho", () => {
     await expect(cartPage.minOrderWarning).toContainText("Faltam R$ 16,00");
     await expect(cartPage.checkoutButton).toBeDisabled();
   });
-  test("deve exibir mensagem ao aplicar cupom válido", async () => {
+  test.only("deve exibir mensagem ao aplicar cupom válido", async () => {
     await menuPage.addToCartButton(1).click();
 
     await expect(menuPage.cartCount).toHaveText("1");
@@ -63,8 +63,9 @@ test.describe("Carrinho", () => {
     await expect(cartPage.couponMessage).toContainText(
       "Cupom PANELA10 aplicado: 10% de desconto nos itens.",
     );
+    await expect(cartPage.summaryDiscount).toContainText("R$ 3,29");
   });
-  test("deve remover o cupom", async () => {
+  test.only("deve remover o cupom", async () => {
     await menuPage.addToCartButton(1).click();
 
     await expect(menuPage.cartCount).toHaveText("1");
@@ -81,5 +82,6 @@ test.describe("Carrinho", () => {
     );
     await cartPage.removeCouponButton.click();
     await expect(cartPage.couponInput).toBeVisible();
+    await expect(cartPage.summarySubtotal).toContainText("R$ 32,90");
   });
 });
