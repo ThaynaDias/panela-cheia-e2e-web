@@ -35,8 +35,7 @@ test.describe("Carrinho", () => {
 
     await menuPage.navCartButton.click();
 
-    await cartPage.couponInput.fill("XPTO123");
-    await cartPage.applyCouponButton.click();
+    await cartPage.applyCoupon("XPTO123");
     await expect(cartPage.couponMessage).toContainText("Cupom inválido");
   });
 
@@ -58,8 +57,7 @@ test.describe("Carrinho", () => {
 
     await menuPage.navCartButton.click();
 
-    await cartPage.couponInput.fill("PANELA10");
-    await cartPage.applyCouponButton.click();
+    await cartPage.applyCoupon("PANELA10");
     await expect(cartPage.couponMessage).toContainText(
       "Cupom PANELA10 aplicado: 10% de desconto nos itens.",
     );
@@ -76,8 +74,7 @@ test.describe("Carrinho", () => {
 
     await menuPage.navCartButton.click();
 
-    await cartPage.couponInput.fill("PANELA10");
-    await cartPage.applyCouponButton.click();
+    await cartPage.applyCoupon("PANELA10");
     await expect(cartPage.couponMessage).toContainText(
       "Cupom PANELA10 aplicado: 10% de desconto nos itens.",
     );
