@@ -65,7 +65,7 @@ test.describe("Carrinho", () => {
     );
     await expect(cartPage.summaryDiscount).toContainText("R$ 3,29");
   });
-  test.only("deve remover o cupom", async () => {
+  test("deve remover o cupom", async () => {
     await menuPage.addToCartButton(1).click();
 
     await expect(menuPage.cartCount).toHaveText("1");
