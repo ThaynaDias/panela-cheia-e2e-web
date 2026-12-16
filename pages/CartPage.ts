@@ -7,6 +7,8 @@ export class CartPage {
     readonly couponMessage: Locator;
     readonly minOrderWarning: Locator;
     readonly checkoutButton: Locator;
+    readonly removeCouponButton: Locator;
+    readonly summaryDiscount: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -16,6 +18,8 @@ export class CartPage {
         this.couponMessage = page.getByTestId('coupon-message');
         this.minOrderWarning = page.getByTestId('min-order-warning');
         this.checkoutButton = page.getByTestId('checkout-button');
+        this.removeCouponButton = page.getByTestId('remove-coupon');
+        this.summaryDiscount = page.getByTestId('summary-discount');
     }
 
     async goto() {

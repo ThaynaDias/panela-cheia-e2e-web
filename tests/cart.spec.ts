@@ -48,4 +48,38 @@ test.describe("Carrinho", () => {
     await expect(cartPage.minOrderWarning).toContainText("Faltam R$ 16,00");
     await expect(cartPage.checkoutButton).toBeDisabled();
   });
+  test("deve exibir mensagem ao aplicar cupom válido", async () => {
+    await menuPage.addToCartButton(1).click();
+
+    await expect(menuPage.cartCount).toHaveText("1");
+    await expect(menuPage.toastMessage).toContainText(
+      "Baião de dois adicionado ao carrinho",
+    );
+
+    await menuPage.navCartButton.click();
+
+    await cartPage.couponInput.fill("PANELA10");
+    await cartPage.applyCouponButton.click();
+    await expect(cartPage.couponMessage).toContainText(
+      "Cupom PANELA10 aplicado: 10% de desconto nos itens.",
+    );
+  });
+  test("deve remover o cupom", async () => {
+    await menuPage.addToCartButton(1).click();
+
+    await expect(menuPage.cartCount).toHaveText("1");
+    await expect(menuPage.toastMessage).toContainText(
+      "Baião de dois adicionado ao carrinho",
+    );
+
+    await menuPage.navCartButton.click();
+
+    await cartPage.couponInput.fill("PANELA10");
+    await cartPage.applyCouponButton.click();
+    await expect(cartPage.couponMessage).toContainText(
+      "Cupom PANELA10 aplicado: 10% de desconto nos itens.",
+    );
+    await cartPage.removeCouponButton.click();
+    await expect(cartPage.couponInput).toBeVisible();
+  });
 });
