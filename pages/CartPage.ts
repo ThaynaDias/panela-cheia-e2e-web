@@ -1,9 +1,6 @@
 import {Page, Locator} from "@playwright/test";
 export class CartPage {
     readonly page: Page;
-    readonly cartCount: Locator;
-    readonly toastMessage: Locator;
-    readonly navCartButton: Locator;
     readonly summarySubtotal: Locator;
     readonly couponInput: Locator;
     readonly applyCouponButton: Locator;
@@ -13,9 +10,6 @@ export class CartPage {
 
     constructor(page: Page) {
         this.page = page;
-        this.cartCount = page.getByTestId('cart-count');
-        this.toastMessage = page.getByTestId('toast');
-        this.navCartButton = page.getByTestId('nav-cart');
         this.summarySubtotal = page.getByTestId('summary-subtotal');
         this.couponInput = page.getByTestId('coupon-input');
         this.applyCouponButton = page.getByTestId('apply-coupon');
@@ -25,14 +19,10 @@ export class CartPage {
     }
 
     async goto() {
-        await this.page.goto('/');
+        await this.page.goto('/carrinho');
     }
     
     cartItem(id: number) {
         return this.page.getByTestId(`cart-item-${id}`);
-    }
-
-    addToCartButton(id: number) {
-        return this.page.getByTestId(`add-to-cart-${id}`);
     }
 }      

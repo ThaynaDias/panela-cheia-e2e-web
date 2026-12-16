@@ -6,6 +6,9 @@ export class MenuPage {
     readonly searchInput: Locator;
     readonly searchButton: Locator;
     readonly searchSummary: Locator;
+    readonly cartCount: Locator;
+    readonly toastMessage: Locator;
+    readonly navCartButton: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -13,6 +16,9 @@ export class MenuPage {
         this.searchInput = page.getByTestId('search-input');
         this.searchButton = page.getByTestId('search-button');
         this.searchSummary = page.getByTestId('search-summary');
+        this.cartCount = page.getByTestId('cart-count');
+        this.toastMessage = page.getByTestId('toast');
+        this.navCartButton = page.getByTestId('nav-cart');
     }
 
     async goto() {
@@ -21,5 +27,9 @@ export class MenuPage {
 
     productCard(id: number) {
         return this.page.getByTestId(`product-card-${id}`);
+    }
+
+    addToCartButton(id: number) {
+        return this.page.getByTestId(`add-to-cart-${id}`);
     }
 }
