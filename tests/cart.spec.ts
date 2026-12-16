@@ -1,0 +1,45 @@
+import { test, expect } from '@playwright/test';
+import { CartPage } from '../pages/CartPage';
+
+test.describe('Carrinho', () => {
+  let cartPage: CartPage;
+
+  test.beforeEach(async ({ page }) => {
+    cartPage = new CartPage(page);
+    await cartPage.goto();
+  });
+
+  test('deve adicionar um prato ao carrinho', async ({ page }) => {
+    await cartPage.addToCartButton(1).click();
+
+    await expect(cartPage.cartCount).toHaveText('1');
+    await expect(cartPage.toastMessage).toContainText('Baião de dois adicionado ao carrinho');
+
+    await cartPage.navCartButton.click();
+
+    await expect(cartPage.cartItem(1)).toContainText('Baião de dois');
+    await expect(cartPage.summarySubtotal).toHaveText('R$ 32,90');
+  });
+
+  test('deve exibir erro ao aplicar cupom inválido', async ({ page }) => {
+    await cartPage.addToCartButton(1).click();
+
+    await expect(cartPage.cartCount).toHaveText('1');
+    await expect(cartPage.toastMessage).toContainText('Baião de dois adicionado ao carrinho');
+
+    await cartPage.navCartButton.click();
+
+    await cartPage.couponInput.fill('XPTO123');
+    await cartPage.applyCouponButton.click();
+    await expect(cartPage.couponMessage).toContainText('Cupom inválido');
+  });
+
+test('deve bloquear o checkout quando o pedido está abaixo do mínimo', async ({ page }) => {
+  await cartPage.addToCartButton(14).click();
+  await cartPage.navCartButton.click();
+
+  await expect(cartPage.summarySubtotal).toHaveText('R$ 4,00');
+  await expect(cartPage.minOrderWarning).toContainText('Faltam R$ 16,00');
+  await expect(cartPage.checkoutButton).toBeDisabled();
+  });
+});
