@@ -22,6 +22,11 @@ export class CheckoutPage {
     readonly paymentCash: Locator;
     readonly submitOrderButton: Locator;
     readonly orderConfirmationMessage: Locator;
+    readonly errorCepMessage: Locator;
+    readonly errorStreetMessage: Locator;
+    readonly errorNumberMessage: Locator;  
+    readonly errorNeighborhoodMessage: Locator;
+    readonly errorCityMessage: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -36,6 +41,11 @@ export class CheckoutPage {
         this.paymentCash = page.getByTestId('payment-dinheiro');
         this.submitOrderButton = page.getByTestId('place-order');
         this.orderConfirmationMessage = page.getByTestId('order-confirmed');
+        this.errorCepMessage = page.getByTestId('error-cep');
+        this.errorStreetMessage = page.getByTestId('error-street');
+        this.errorNumberMessage = page.getByTestId('error-number');
+        this.errorNeighborhoodMessage = page.getByTestId('error-neighborhood');
+        this.errorCityMessage = page.getByTestId('error-city');
         
     }
 
