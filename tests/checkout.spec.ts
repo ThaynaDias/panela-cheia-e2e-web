@@ -1,5 +1,11 @@
 import { test, expect } from "../fixtures/fixtures";
-import { usuairioCliente, enderecoValido, cepsInvalidos } from "../test-data/checkout.data";
+import {
+  usuairioCliente,
+  enderecoValido,
+  cepsInvalidos,
+  messageErroCepInvalido,
+  messageCarrinho,
+} from "../test-data/checkout.data";
 
 test.describe("Checkout", () => {
   test.beforeEach(async ({ menuPage }) => {
@@ -27,7 +33,7 @@ test.describe("Checkout", () => {
 
     await expect(page).toHaveURL(/\/login\?redirect=/);
 
-    await loginPage.login("cliente@panelacheia.com", "Senha@123");
+    await loginPage.login(usuairioCliente.email, usuairioCliente.senha);
 
     await expect(checkoutPage.page).toHaveURL("/checkout");
 
@@ -60,15 +66,13 @@ test.describe("Checkout", () => {
     orderPage,
   }) => {
     await loginPage.goto();
-    await loginPage.login("cliente@panelacheia.com", "Senha@123");
+    await loginPage.login(usuairioCliente.email, usuairioCliente.senha);
     await expect(loginPage.userGreetingWithText("Olá, Cliente")).toBeVisible(); // depois do login
 
     await menuPage.addProductToCart(1);
 
     await expect(menuPage.cartCount).toHaveText("1");
-    await expect(
-      menuPage.toastWithText("Baião de dois adicionado ao carrinho"),
-    ).toBeVisible();
+    await expect(menuPage.toastWithText(messageCarrinho)).toBeVisible();
 
     await menuPage.goToCart();
 
@@ -104,15 +108,13 @@ test.describe("Checkout", () => {
     cartPage,
   }) => {
     await loginPage.goto();
-    await loginPage.login("cliente@panelacheia.com", "Senha@123");
+    await loginPage.login(usuairioCliente.email, usuairioCliente.senha);
     await expect(loginPage.userGreetingWithText("Olá, Cliente")).toBeVisible(); // depois do login
 
     await menuPage.addProductToCart(1);
 
     await expect(menuPage.cartCount).toHaveText("1");
-    await expect(
-      menuPage.toastWithText("Baião de dois adicionado ao carrinho"),
-    ).toBeVisible();
+    await expect(menuPage.toastWithText(messageCarrinho)).toBeVisible();
 
     await menuPage.goToCart();
 
@@ -131,7 +133,9 @@ test.describe("Checkout", () => {
 
     await checkoutPage.submitOrder();
 
-    await expect(checkoutPage.errorCepMessage).toContainText("CEP inválido.");
+    await expect(checkoutPage.errorCepMessage).toContainText(
+      messageErroCepInvalido,
+    );
 
     await expect(page).toHaveURL("/checkout");
   });
@@ -144,15 +148,13 @@ test.describe("Checkout", () => {
     cartPage,
   }) => {
     await loginPage.goto();
-    await loginPage.login("cliente@panelacheia.com", "Senha@123");
+    await loginPage.login(usuairioCliente.email, usuairioCliente.senha);
     await expect(loginPage.userGreetingWithText("Olá, Cliente")).toBeVisible(); // depois do login
 
     await menuPage.addProductToCart(1);
 
     await expect(menuPage.cartCount).toHaveText("1");
-    await expect(
-      menuPage.toastWithText("Baião de dois adicionado ao carrinho"),
-    ).toBeVisible();
+    await expect(menuPage.toastWithText(messageCarrinho)).toBeVisible();
 
     await menuPage.goToCart();
 
@@ -171,7 +173,9 @@ test.describe("Checkout", () => {
 
     await checkoutPage.submitOrder();
 
-    await expect(checkoutPage.errorCepMessage).toContainText("CEP inválido.");
+    await expect(checkoutPage.errorCepMessage).toContainText(
+      messageErroCepInvalido,
+    );
 
     await expect(page).toHaveURL("/checkout");
   });
@@ -180,20 +184,17 @@ test.describe("Checkout", () => {
     checkoutPage,
     loginPage,
     menuPage,
-    page,
     cartPage,
     orderPage,
   }) => {
     await loginPage.goto();
-    await loginPage.login("cliente@panelacheia.com", "Senha@123");
+    await loginPage.login(usuairioCliente.email, usuairioCliente.senha);
     await expect(loginPage.userGreetingWithText("Olá, Cliente")).toBeVisible(); // depois do login
 
     await menuPage.addProductToCart(1);
 
     await expect(menuPage.cartCount).toHaveText("1");
-    await expect(
-      menuPage.toastWithText("Baião de dois adicionado ao carrinho"),
-    ).toBeVisible();
+    await expect(menuPage.toastWithText(messageCarrinho)).toBeVisible();
 
     await menuPage.goToCart();
 

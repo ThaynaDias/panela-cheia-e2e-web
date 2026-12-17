@@ -19,3 +19,8 @@ export const cepsInvalidos = [
   { caso: "mais de 8 dígitos", cep: "01001-0000" },
   { caso: "sem hífen e com 9 dígitos", cep: "010010000" },
 ];
+
+
+export const messageErroCepInvalido = "CEP inválido.";
+
+export const messageCarrinho = "Baião de dois adicionado ao carrinho";
