@@ -2,7 +2,7 @@ import {test, expect } from "../fixtures/fixtures";
 
 test.describe("Carrinho", () => {
 
-  test.beforeEach(async ({ menuPage, cartPage  }) => {
+  test.beforeEach(async ({ menuPage }) => {
     await menuPage.goto();
   });
 

@@ -22,6 +22,7 @@ export class CartPage {
     this.summaryDiscount = page.getByTestId("summary-discount");
     this.summaryTotal = page.getByTestId("summary-total");
     this.applyCouponButton = page.getByTestId("apply-coupon");
+    this.checkoutButton = page.getByTestId('checkout-button');
   }
 
   async goto() {
