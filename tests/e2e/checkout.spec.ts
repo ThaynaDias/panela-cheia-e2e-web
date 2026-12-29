@@ -1,11 +1,11 @@
-import { test, expect } from "../fixtures/fixtures";
+import { test, expect } from "../../fixtures/fixtures";
 import {
   usuairioCliente,
   enderecoValido,
   cepsInvalidos,
   messageErroCepInvalido,
   messageCarrinho,
-} from "../test-data/checkout.data";
+} from "../../test-data/checkout.data";
 
 test.describe("Checkout", () => {
   test.beforeEach(async ({ menuPage }) => {
