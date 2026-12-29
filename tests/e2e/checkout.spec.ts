@@ -8,6 +8,7 @@ import {
 } from "../../test-data/checkout.data";
 
 test.describe("Checkout", () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
   test.beforeEach(async ({ menuPage }) => {
     await menuPage.goto();
   });
